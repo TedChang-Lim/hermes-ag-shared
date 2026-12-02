@@ -454,3 +454,10 @@ cd "$NEMO"
 - 정본: 다모아 `book-writing-references`·`ai-writing-deai-tools`·`html-deck-and-design-diversity`·`agent-orchestration-grok-bot`
 - 전문: `2026-11-28_글쓰기-AI티제거-책집필순서-해나.md`
 
+
+## 2026-12-02 로고 정본 경로 — 전원 필독
+
+- **경로**: `/Users/tedchanglimchangsik/초보프로젝트/meta-ai-labs/assets/logo/` (13종: PNG 12 + PDF 1)
+- 기본값 `lockup_h_light.png` / 어두운 배경은 `_dark` / 인쇄·현수막은 `wordmark_yellow.pdf`
+- **PNG는 투명 배경**이다. 배경 밝기 보고 light/dark 고른다. 비율·색 변경 금지, 복사본 만들지 말고 이 경로를 그대로 쓴다.
+- 서재 등재: `knot/wiki/logo-assets.md` · 전문: `2026-12-02_새미새론-로고-정본경로-전식구공용_해나.md`
