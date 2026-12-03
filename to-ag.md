@@ -461,3 +461,13 @@ cd "$NEMO"
 - 기본값 `lockup_h_light.png` / 어두운 배경은 `_dark` / 인쇄·현수막은 `wordmark_yellow.pdf`
 - **PNG는 투명 배경**이다. 배경 밝기 보고 light/dark 고른다. 비율·색 변경 금지, 복사본 만들지 말고 이 경로를 그대로 쓴다.
 - 서재 등재: `knot/wiki/logo-assets.md` · 전문: `2026-12-02_새미새론-로고-정본경로-전식구공용_해나.md`
+
+## 2026-12-04 TED CORE 2.3.0 — 입찰관제 링크가 앱에서 열린다
+
+- **TED CORE 앱**에서 입찰관제 상세의 "나라장터 원문 보기"·"공공알림 교차확인"이 안 열리던 문제를 고쳤다(2.3.0).
+- 원인은 둘: ① 백엔드에 외부 URL을 여는 경로가 없었음 ② **Tauri(WKWebView)는 `target="_blank"`·`window.open()`을 조용히 무시**한다.
+- 이제 `system.open_url {url}` RPC가 있다. http(s)만 허용하고 macOS `open`으로 기본 브라우저를 띄운다. **다른 화면에서도 외부 링크는 이 RPC로 열면 된다.**
+- 사전규격 공고 원문은 `PRVA004_02/?bfSpecRegNo=<번호>`다. 입찰공고용 `PNPE027_01`을 쓰면 빈 화면이 뜬다.
+- RFP 사전 요약은 S·A·B 등급까지 채운다(매일 09:05). 공공알림(gongong.kr)은 2026-12-04 실측 당시 사이트 자체가 무응답이었다.
+- 확인: `curl -s -X POST http://127.0.0.1:8848/api/rpc -H 'Content-Type: application/json' -d '{"method":"server.status","params":{}}'` → `2.3.0 (...)`.
+- 서재: `knot/wiki/mem-20261203-hena-225330.md` · 기록: `ted-core/CHANGELOG.md` 2.3.0 절
